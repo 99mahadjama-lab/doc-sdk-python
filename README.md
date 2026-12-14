@@ -5,15 +5,25 @@ A lightweight Python SDK for the [Deck of Cards API](https://deckofcardsapi.com)
 ## Install
 
 ```bash
-pip install git+https://github.com/<your-username>/doc-sdk-python.git
+pip install git+https://github.com/99mahadjama-lab/doc-sdk-python.git
 ```
 
 Or clone the repo and install locally:
 
 ```bash
-git clone https://github.com/<your-username>/doc-sdk-python.git
+git clone https://github.com/99mahadjama-lab/doc-sdk-python.git
 cd doc-sdk-python
 pip install .
+```
+
+## Development
+
+To work on the SDK itself, install it in editable mode inside a virtual environment, so changes to the code take effect without reinstalling:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
 ```
 
 ## Quick start
@@ -51,9 +61,10 @@ All API methods return the JSON response as a Python dictionary.
 ## Errors
 
 - **HTTP errors** (4xx or 5xx) raise `requests.HTTPError`.
+- **Network problems** (no connection, DNS failure) raise `requests.ConnectionError`.
 - **API errors**, where the call succeeds but the API returns `"success": false` (for example, drawing more cards than remain), raise `RuntimeError` with the API's error message.
 
 ## Requirements
 
 - Python 3.8+
-- `requests`
+- `requests` (installed automatically)
