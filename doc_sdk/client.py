@@ -69,7 +69,12 @@ class DeckOfCardsClient:
         """
         path = f"/deck/{deck_id}/pile/{pile_name}/draw/"
         if cards:
-            return self._get(f"{path}?cards={cards}")
+            data = self._get(f"{path}?cards={cards}")
+            got = {card["code"] for card in data["cards"]}
+            missing = [code for code in cards.upper().split(",") if code not in got]
+            if missing:
+                raise RuntimeError(f"Not in pile '{pile_name}': {', '.join(missing)}")
+            return data
         if position in ("bottom", "random"):
             path += f"{position}/"
         return self._get(f"{path}?count={count}")
