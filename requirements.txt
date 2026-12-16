@@ -1,0 +1,6 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+doc-sdk @ git+https://github.com/99mahadjama-lab/doc-sdk-python.git@b69c221288ad7e06cfae2f36fc17377f11918ff9
+idna==3.22
+requests==2.34.2
+urllib3==2.8.0
